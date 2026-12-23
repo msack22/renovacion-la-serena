@@ -1,0 +1,130 @@
+/*
+ * La Serena del Gualeyan — estilos propios.
+ * Idea: calma de monte entrerriano. Verde monte y salvia, sol de siesta, serif amable para los títulos.
+ */
+:root {
+  --monte: #24382c;     /* textos y fondos oscuros */
+  --salvia: #7d9a80;    /* detalles */
+  --cal: #eef1ea;       /* fondo general, salvia muy clara */
+  --sol: #e7a93b;       /* acciones */
+  --tierra: #5d4636;    /* textos secundarios cálidos */
+  --blanco: #fbfcfa;
+  --foco: #e7a93b;
+  --titulos: "Young Serif", Georgia, serif;
+  --texto: "Figtree", system-ui, sans-serif;
+  --ancho: 70rem;
+}
+
+body { font-family: var(--texto); background: var(--cal); color: var(--monte); font-size: 1.0625rem; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 400; line-height: 1.12; margin: 0 0 .6em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); max-width: 16ch; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; max-width: 60ch; }
+
+/* Cabecera, sobre la foto */
+.cabecera {
+  position: absolute; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 2.5rem); color: var(--blanco);
+}
+.marca { font-family: var(--titulos); font-size: 1.35rem; text-decoration: none; }
+.marca span { font-family: var(--texto); font-size: .95rem; opacity: .85; }
+.menu { display: flex; gap: 1.6rem; align-items: center; }
+.menu a { text-decoration: none; font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.menu .menu-accion { background: var(--sol); color: var(--monte); padding: .5rem 1rem; border-radius: 6px; text-shadow: none; }
+.menu-boton { display: none; }
+
+.boton { display: inline-block; padding: .85rem 1.35rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.boton-sol { background: var(--sol); color: var(--monte); }
+.boton-sol:hover { background: #f0b850; }
+.boton-linea { border-color: var(--blanco); color: var(--blanco); }
+.boton-linea:hover { background: var(--blanco); color: var(--monte); }
+.boton-linea-oscuro { border-color: var(--monte); }
+.boton-linea-oscuro:hover { background: var(--monte); color: var(--blanco); }
+
+/* Portada a pantalla completa */
+.portada { position: relative; min-height: min(100svh, 56rem); display: grid; align-items: end; color: var(--blanco); }
+.portada .portada-foto { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+.portada-foto img { width: 100%; height: 100%; object-fit: cover; animation: respirar 24s ease-in-out infinite alternate; }
+@keyframes respirar { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, -1%); } }
+.portada-foto::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(20, 32, 25, .55) 0%, rgba(20, 32, 25, 0) 25%, rgba(20, 32, 25, .25) 45%, rgba(20, 32, 25, .9) 100%),
+    linear-gradient(90deg, rgba(20, 32, 25, .55) 0%, rgba(20, 32, 25, 0) 65%);
+}
+.es-demo .portada figure.portada-foto::after { top: auto; bottom: 1rem; left: auto; right: 1rem; z-index: 2; }
+.portada-texto { position: relative; z-index: 2; padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 7vw, 5rem); max-width: var(--ancho); width: 100%; margin: 0 auto; }
+.portada-texto p { font-size: 1.2rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
+
+.seccion { max-width: var(--ancho); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 4vw, 2.5rem); }
+
+/* Cabañas */
+.cabanas { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 4.5rem); }
+.grande { font-family: var(--titulos); font-size: clamp(1.35rem, 2.3vw, 1.7rem); line-height: 1.35; color: var(--tierra); }
+.equipamiento { list-style: none; margin: 0; padding: 0; align-self: center; }
+.equipamiento li { padding: .85rem 0 .85rem 1.8rem; border-bottom: 1px solid #cdd6cb; position: relative; }
+.equipamiento li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--salvia); }
+.cabanas-foto { grid-column: 1 / -1; margin: 0; }
+.cabanas-foto img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 4px; }
+
+/* Un día: línea de horarios */
+.dia { padding-top: 0; }
+.horas { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+.horas::before { content: ""; position: absolute; left: 0; right: 0; top: .8rem; height: 2px; background: linear-gradient(90deg, var(--sol), var(--salvia) 60%, var(--monte)); }
+.horas li { position: relative; padding-top: 2.6rem; }
+.horas time { position: absolute; top: 0; left: 0; background: var(--cal); padding-right: .6rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tierra); }
+.horas figure { margin: 0 0 1rem; }
+.horas img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.horas p { color: var(--tierra); font-size: 1rem; }
+
+/* Reservar */
+.reservar { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); background: var(--monte); color: var(--blanco); max-width: none; }
+.reservar > * { max-width: calc(var(--ancho) / 2); }
+.reservar > div { justify-self: end; }
+.reservar p { color: #d6dfd5; }
+.telefono a { font-size: 1.4rem; font-weight: 600; color: var(--sol); }
+.formulario { display: grid; gap: 1rem; }
+.formulario label { display: grid; gap: .35rem; font-weight: 500; }
+.formulario input:not([type=checkbox]), .formulario textarea {
+  width: 100%; padding: .7rem .8rem; border-radius: 6px; border: 1px solid #5d7563; background: #2e4637; color: var(--blanco);
+}
+.formulario input::-webkit-calendar-picker-indicator { filter: invert(1); }
+.formulario label:has(> input[type=checkbox]) { display: flex; align-items: center; gap: .5rem; }
+.campo-par { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.aviso { margin: 0; min-height: 1.4em; font-size: .95rem; }
+
+/* Dónde */
+.donde { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.direccion { font-family: var(--titulos); font-size: 1.35rem; }
+.mapa { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 4px; background: #d7dfd5; }
+
+/* Pie */
+.pie { background: #1a2920; color: #c9d4c8; padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 5rem; text-align: center; }
+.pie p { margin: 0 auto .5rem; }
+.pie-marca { font-family: var(--titulos); font-size: 1.5rem; color: var(--blanco); }
+.pie-marca span { font-family: var(--texto); font-size: 1rem; }
+.pie .creditos-fotos { max-width: 50rem; margin: 1.5rem auto 0; text-align: left; }
+
+@media (max-width: 860px) {
+  .menu-boton { display: inline-block; background: rgba(0, 0, 0, .35); color: var(--blanco); border: 1px solid #ffffff88; border-radius: 6px; padding: .45rem .9rem; }
+  .menu {
+    position: absolute; top: 100%; left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--blanco); color: var(--monte); border-radius: 8px; padding: .5rem 1rem 1rem; display: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+  }
+  .menu.abierto { display: flex; }
+  .menu a { text-shadow: none; padding: .8rem 0; border-bottom: 1px solid #dfe5dc; }
+  .menu .menu-accion { margin-top: .8rem; text-align: center; border: 0; }
+  .cabanas, .reservar, .donde { grid-template-columns: 1fr; }
+  .reservar > div { justify-self: start; }
+  .horas { grid-template-columns: 1fr 1fr; }
+  .horas::before { display: none; }
+}
+@media (max-width: 520px) {
+  .horas { grid-template-columns: 1fr; }
+  .horas img { aspect-ratio: 3 / 2; }
+  .campo-par { grid-template-columns: 1fr; }
+}
